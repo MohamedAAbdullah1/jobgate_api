@@ -1,0 +1,142 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}JobGate{% endblock %}</title>
+        <link
+            rel="icon"
+            type="image/png"
+            href="{% static 'images/logo.png' %}"
+        />
+        <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        />
+        {% block extra_css %}{% endblock %}
+    </head>
+    <body {% block body_class %}{% endblock %}>
+        <header>
+            <nav class="nav-inner">
+                <a class="nav-brand" href="{% url 'home' %}">
+                    <img
+                        class="nav-logo"
+                        src="{% static 'images/logo.png' %}"
+                        alt="JobGate Logo"
+                    />
+                    <span class="sitetitle">JobGate</span>
+                </a>
+                <div class="nav-links">
+                    <a
+                        class="bar {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                        href="{% url 'home' %}"
+                        >Home</a
+                    >
+                    <a
+                        class="bar {% if request.resolver_match.url_name == 'search' %}active{% endif %}"
+                        href="{% url 'search' %}"
+                        >Search Jobs</a
+                    >
+                    <a
+                        class="bar {% if request.resolver_match.url_name == 'available_jobs' %}active{% endif %}"
+                        href="{% url 'available_jobs' %}"
+                        >Available Jobs</a
+                    >
+                    {% if request.session.user_id and request.session.user_role == 'jobseeker' %}
+                    <a
+                        class="bar {% if request.resolver_match.url_name == 'applied_jobs' %}active{% endif %}"
+                        href="{% url 'applied_jobs' %}"
+                        >Applied Jobs</a
+                    >
+                    {% endif %} 
+                    {% if request.session.user_id and request.session.user_role == 'employer' %}
+                    <a
+                        class="bar {% if request.resolver_match.url_name == 'my_jobs' %}active{% endif %}"
+                        href="{% url 'my_jobs' %}"
+                        >My Jobs</a
+                    >
+                    {% endif %}
+                    <a
+                        class="bar {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                        href="{% url 'about' %}"
+                        >About Us</a
+                    >
+
+                    {% if request.session.user_id %}
+                    <span
+                        class="bar"
+                        style="color: var(--primary); font-weight: 700"
+                    >
+                        <i
+                            class="fa-regular fa-user"
+                            style="margin-right: 6px"
+                        ></i
+                        >{{ request.session.user_id }}
+                    </span>
+                    <a class="bar auth-link" href="{% url 'logout' %}"
+                        >Logout</a
+                    >
+                    {% else %}
+                    <a
+                        class="bar auth-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}"
+                        href="{% url 'login' %}"
+                        >Login</a
+                    >
+                    <a
+                        class="bar auth-link {% if request.resolver_match.url_name == 'sign-up' %}active{% endif %}"
+                        href="{% url 'sign-up' %}"
+                        >Register</a
+                    >
+                    {% endif %}
+                </div>
+            </nav>
+        </header>
+
+        {% if messages %}
+        <div
+            class="messages-container"
+            style="max-width: 960px; margin: 20px auto 0; padding: 0 20px"
+        >
+            {% for message in messages %}
+            <div
+                class="alert alert-{{ message.tags }}"
+                style="
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-weight: 600;
+        font-size: 0.95em;
+        {% if message.tags == 'success' %}
+            background: #D4EDDA; color: #155724; border: 1px solid #C3E6CB;
+        {% elif message.tags == 'error' %}
+            background: #F8D7DA; color: #721c24; border: 1px solid #F5C6CB;
+        {% elif message.tags == 'info' %}
+            background: #CCE5FF; color: #004085; border: 1px solid #B8DAFF;
+        {% elif message.tags == 'warning' %}
+            background: #FFF3CD; color: #856404; border: 1px solid #FFEEBA;
+        {% else %}
+            background: #E2E3E5; color: #383D41; border: 1px solid #D6D8DB;
+        {% endif %}
+    "
+            >
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %} {% block content %}{% endblock %}
+
+        <footer>
+            <p>
+                &copy; 2026 JobGate Team &mdash; Faculty of Computers &amp; AI
+            </p>
+            <p style="margin-top: 8px">
+                <a href="{% url 'home' %}">Home</a> |
+                <a href="{% url 'about' %}">About</a>
+            </p>
+        </footer>
+
+        {% block extra_js %}{% endblock %}
+    </body>
+</html>

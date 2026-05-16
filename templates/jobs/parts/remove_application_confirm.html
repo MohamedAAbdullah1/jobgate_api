@@ -1,0 +1,27 @@
+{% extends '../base.html' %}
+
+{% load static %}
+
+{% block title %}JobGate | Remove Application{% endblock %}
+
+{% block content %}
+<main style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+    <div class="auth-card" style="text-align: center;">
+        <h2 style="color: var(--danger); margin-bottom: 20px;">
+            <i class="fa-solid fa-triangle-exclamation"></i> Remove Application
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">
+            Are you sure you want to remove your application for<br>
+            <strong>"{{ application.job.title }}"</strong> at <strong>{{ application.job.company }}</strong>?
+        </p>
+
+        <form method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary" style="background-color: var(--danger); margin-right: 12px;">
+                Yes, Remove
+            </button>
+            <a href="{% url 'applied_jobs' %}" class="btn-secondary">Cancel</a>
+        </form>
+    </div>
+</main>
+{% endblock %}

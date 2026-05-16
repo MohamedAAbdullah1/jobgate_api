@@ -1,0 +1,81 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block title %}JobGate | About Us{% endblock %}
+
+{% block body_class %}{% endblock %}
+
+{% block content %}
+<main style="max-width: 900px; margin: 48px auto; padding: 0 24px;">
+
+    <div style="text-align:center; margin-bottom: 48px;">
+        <h1 style="font-size: 2.2rem; color: var(--primary); margin-bottom: 12px;">About JobGate</h1>
+        <p style="color: #555; font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+            A smart job portal connecting talented job seekers with the right employers — built by students, for everyone.
+        </p>
+    </div>
+
+    <div style="background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); padding: 40px; margin-bottom: 32px;">
+        <h2 style="color: var(--primary); margin-bottom: 16px;"><i class="fa-solid fa-bullseye" style="margin-right:10px;"></i>Our Mission</h2>
+        <p style="color: #444; line-height: 1.8; font-size: 1rem;">
+            JobGate was created to simplify the job search and hiring process. We believe that finding a job or the right candidate shouldn't be complicated.
+            Our platform provides an easy-to-use interface for job seekers to browse and apply for opportunities, and for employers to post jobs and manage applications efficiently.
+        </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+        <div style="background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); padding: 32px; text-align:center;">
+            <i class="fa-solid fa-user-tie" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 16px;"></i>
+            <h3 style="margin-bottom: 10px; color: #222;">For Job Seekers</h3>
+            <p style="color: #666; font-size: 0.95rem; line-height: 1.7;">
+                Browse available positions, filter by title and experience, and apply with one click. Track all your applications in one place.
+            </p>
+        </div>
+        <div style="background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); padding: 32px; text-align:center;">
+            <i class="fa-solid fa-building" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 16px;"></i>
+            <h3 style="margin-bottom: 10px; color: #222;">For Employers</h3>
+            <p style="color: #666; font-size: 0.95rem; line-height: 1.7;">
+                Post job openings, review applicants, download CVs, and manage application statuses — all from a clean dashboard.
+            </p>
+        </div>
+    </div>
+
+    <div style="background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); padding: 40px; margin-bottom: 32px;">
+        <h2 style="color: var(--primary); margin-bottom: 20px;"><i class="fa-solid fa-star" style="margin-right:10px;"></i>Key Features</h2>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #444;">
+                <i class="fa-solid fa-check" style="color: var(--primary); margin-right: 12px;"></i>Role-based accounts for Job Seekers and Employers
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #444;">
+                <i class="fa-solid fa-check" style="color: var(--primary); margin-right: 12px;"></i>Search and filter jobs by title and experience level
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #444;">
+                <i class="fa-solid fa-check" style="color: var(--primary); margin-right: 12px;"></i>CV upload and download for applicants
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #444;">
+                <i class="fa-solid fa-check" style="color: var(--primary); margin-right: 12px;"></i>Application status tracking (Pending, Accepted, Rejected, Interview Scheduled)
+            </li>
+            <li style="padding: 10px 0; color: #444;">
+                <i class="fa-solid fa-check" style="color: var(--primary); margin-right: 12px;"></i>Secure password reset via email
+            </li>
+        </ul>
+    </div>
+
+    <div style="background: var(--primary); border-radius: 16px; padding: 40px; text-align:center; color: #fff;">
+        <h2 style="margin-bottom: 10px;">Built at Faculty of Computers &amp; AI</h2>
+        <p style="opacity: 0.9; font-size: 1rem; margin-bottom: 24px;">
+            JobGate is a student project developed as part of the Introduction to Databases course — Spring 2026.
+        </p>
+        {% if not request.session.user_id %}
+        <a href="{% url 'sign-up' %}" style="background:#fff; color:var(--primary); padding: 12px 32px; border-radius: 8px; font-weight: 700; text-decoration: none; display: inline-block;">
+            Get Started
+        </a>
+        {% else %}
+        <a href="{% url 'available_jobs' %}" style="background:#fff; color:var(--primary); padding: 12px 32px; border-radius: 8px; font-weight: 700; text-decoration: none; display: inline-block;">
+            Browse Jobs
+        </a>
+        {% endif %}
+    </div>
+
+</main>
+{% endblock %}

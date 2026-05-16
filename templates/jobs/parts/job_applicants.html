@@ -1,0 +1,81 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block title %}JobGate | Applicants for {{ job.title }}{% endblock %}
+
+{% block content %}
+<main>
+    <div class="applicants-header">
+        <a class="back-link" href="{% url 'my_jobs' %}">← Back to My Jobs</a>
+        <h1>Applicants for <span style="color:var(--primary);">{{ job.title }}</span></h1>
+        <p class="applicants-meta">{{ job.company }} &mdash; {{ applications.count }} applicant{{ applications.count|pluralize }}</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if applications %}
+        <div class="applicants-grid">
+            {% for application in applications %}
+            <div class="applicant-card">
+                <div class="applicant-card-header">
+                    <div class="applicant-avatar">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <div class="applicant-info">
+                        <h3 class="applicant-name">{{ application.user.username }}</h3>
+                        <p class="applicant-email">
+                            <i class="fa-regular fa-envelope"></i> {{ application.user.email }}
+                        </p>
+                    </div>
+                    <span class="status-badge status-{{ application.status|lower|cut:' ' }}">
+                        {{ application.status }}
+                    </span>
+                </div>
+
+                <div class="applicant-details">
+                    <div class="detail-row">
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <span>Applied: {{ application.applied_at|date:"M d, Y" }}</span>
+                    </div>
+                    {% if application.user.cv %}
+                    <div class="detail-row">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <a class="cv-download-link" href="{{ application.user.cv.url }}" target="_blank">
+                            Download CV &darr;
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="detail-row muted">
+                        <i class="fa-solid fa-file-circle-xmark"></i>
+                        <span>No CV uploaded</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="applicant-actions">
+                    <form method="post" action="{% url 'update_application_status' application.pk %}">
+                        {% csrf_token %}
+                        <select name="status" class="status-select">
+                            <option value="Pending"              {% if application.status == 'Pending' %}selected{% endif %}>Pending</option>
+                            <option value="Accepted"             {% if application.status == 'Accepted' %}selected{% endif %}>Accepted</option>
+                            <option value="Rejected"             {% if application.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                            <option value="Interview Scheduled"  {% if application.status == 'Interview Scheduled' %}selected{% endif %}>Interview Scheduled</option>
+                        </select>
+                        <button type="submit" class="btn-update-status">Update</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-applicants">
+            <i class="fa-regular fa-folder-open" style="font-size:3rem; color:#ccc;"></i>
+            <p>No one has applied for this job yet.</p>
+        </div>
+    {% endif %}
+</main>
+{% endblock %}

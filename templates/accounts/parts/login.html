@@ -1,0 +1,58 @@
+{% extends "../base.html" %}
+{% load static %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Login</h2>
+
+        <!-- Messages for errors/success -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Django form - MUST use POST and csrf_token -->
+        <form id="loginForm" method="post">
+            {% csrf_token %}
+            
+            <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <span class="field-error">{{ form.username.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                {{ form.password }}
+                <i class="fa-regular fa-eye-slash toggle-pass" id="togglePassword"></i>
+                {% if form.password.errors %}
+                    <span class="field-error">{{ form.password.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="signup-btn">LOGIN</button>
+        </form>
+        <p class="auth-footer-text">
+            <a href="{% url 'forgot-password' %}">Forgot Password?</a>
+        </p>
+        <p class="auth-footer-text">
+            Don't have an account? <a href="{% url 'sign-up' %}"><strong>Register Now</strong></a>
+        </p>
+    </div>
+</div>
+
+<script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.querySelector('input[name="password"]');
+    
+    togglePassword.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.classList.toggle('fa-eye-slash');
+        this.classList.toggle('fa-eye');
+    });
+</script>
+{% endblock %}

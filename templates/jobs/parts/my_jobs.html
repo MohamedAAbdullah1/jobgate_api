@@ -1,0 +1,67 @@
+{% extends '../base.html' %}
+
+{% load static %}
+
+{% block title %}JobGate | My Jobs{% endblock %}
+
+{% block content %}
+<main>
+    <h1 style="text-align:center; color:var(--primary); margin:32px 0 0;">My Jobs</h1>
+
+    <div class="table-container">
+        <table class="jobs-table">
+            <thead>
+                <tr>
+                    <th>Job ID</th>
+                    <th>Title</th>
+                    <th>Salary</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Description</th>
+                    <th>Experience</th>
+                    <th>Applicants</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="jobsTableBody">
+                {% if jobs %}
+                    {% for job in jobs %}
+                    <tr>
+                        <td>{{ job.job_id }}</td>
+                        <td>{{ job.title }}</td>
+                        <td>${{ job.salary }}</td>
+                        <td>{{ job.company }}</td>
+                        <td>
+                            {% if job.status == 'open' %}
+                                <span class="badge-open">Open</span>
+                            {% else %}
+                                <span class="badge-closed">Closed</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ job.description|truncatewords:10 }}</td>
+                        <td>{{ job.experience }} years</td>
+                        <td>
+                            <a class="action-applicants" href="{% url 'job_applicants' job.pk %}">
+                                {{ job.applications.count }} applicant{{ job.applications.count|pluralize }}
+                            </a>
+                        </td>
+                        <td>
+                            <a class="action-edit" href="{% url 'edit_job' job.pk %}">Edit</a>
+                            <a class="action-delete" href="{% url 'delete_job' job.pk %}">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:30px; color:#999;">
+                            No jobs yet. <a href="{% url 'add_job' %}" style="color:#007BFF;">Add your first job →</a>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <a class="add-job-link" href="{% url 'add_job' %}">+ Add New Job</a>
+    </div>
+</main>
+{% endblock %}

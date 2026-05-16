@@ -1,0 +1,66 @@
+{% extends '../base.html' %}
+
+{% load static %}
+
+{% block title %}JobGate | {{ job.title }}{% endblock %}
+
+{% block content %}
+<main>
+    <div class="job-details-container">
+        <h1>{{ job.title }}</h1>
+
+        <p class="detail-label">Company</p>
+        <p class="detail-value">{{ job.company }}</p>
+
+        <p class="detail-label">Salary Range</p>
+        <p class="detail-value">${{ job.salary }} / year</p>
+
+        <p class="detail-label">Job Type</p>
+        <p class="detail-value">
+            <span class="badge badge-{{ job.job_type|lower }}">{{ job.job_type }}</span>
+        </p>
+
+        <p class="detail-label">Location</p>
+        <p class="detail-value">{{ job.location }}</p>
+
+        <p class="detail-label">Status</p>
+        <p class="detail-value">
+            {% if job.status == 'open' %}
+                <span class="status-badge">Open</span>
+            {% else %}
+                <span class="status-badge" style="background: #6C757D;">Closed</span>
+            {% endif %}
+        </p>
+
+        <p class="detail-label">Years of Experience Required</p>
+        <p class="detail-value">{{ job.experience }} year{{ job.experience|pluralize }}</p>
+
+        <p class="detail-label">Job Description</p>
+        <div class="description-box">
+            {{ job.description|linebreaks }}
+        </div>
+
+        <div class="apply-btn-wrap" style="position:static; margin-top:32px;">
+            {% if request.session.user_id and request.session.user_role == 'jobseeker' %}
+                {% if has_applied %}
+                    <button class="applybutton" style="background-color: var(--success);" disabled>
+                        <i class="fa-solid fa-check"></i> Already Applied
+                    </button>
+                {% elif job.status == 'open' %}
+                    <a href="{% url 'apply_job' job.pk %}">
+                        <button class="applybutton">Apply Now</button>
+                    </a>
+                {% else %}
+                    <button class="applybutton" style="background-color: #6C757D;" disabled>Closed</button>
+                {% endif %}
+            {% elif not request.session.user_id %}
+                <a href="{% url 'login' %}">
+                    <button class="applybutton">Login to Apply</button>
+                </a>
+            {% else %}
+                <button class="applybutton" style="background-color: #6C757D;" disabled>Job Seekers Only</button>
+            {% endif %}
+        </div>
+    </div>
+</main>
+{% endblock %}

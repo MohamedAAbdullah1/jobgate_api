@@ -1,0 +1,56 @@
+{% extends '../base.html' %}
+
+{% load static %}
+
+{% block title %}JobGate | Applied Jobs{% endblock %}
+
+{% block content %}
+<main>
+    <div class="main-content">
+        <h1 class="page-title">My Applied Jobs</h1>
+
+        <table class="data-table" id="appliedTable">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="appliedBody">
+                {% if applications %}
+                    {% for app in applications %}
+                    <tr>
+                        <td>{{ app.job.title }}</td>
+                        <td>{{ app.job.company }}</td>
+                        <td>{{ app.job.location }}</td>
+                        <td>{{ app.applied_at|date:"Y-m-d" }}</td>
+                        <td>
+                            {% if app.status == 'Pending' %}
+                                <span style="padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:700;color:#856404;background:#FFF3CD;">{{ app.status }}</span>
+                            {% elif app.status == 'Accepted' %}
+                                <span style="padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:700;color:#155724;background:#D4EDDA;">{{ app.status }}</span>
+                            {% elif app.status == 'Rejected' %}
+                                <span style="padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:700;color:#721c24;background:#F8D7DA;">{{ app.status }}</span>
+                            {% elif app.status == 'Interview Scheduled' %}
+                                <span style="padding:3px 10px;border-radius:12px;font-size:0.85em;font-weight:700;color:#004085;background:#CCE5FF;">{{ app.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'remove_application' app.pk %}" class="btn-primary" style="padding:6px 14px;font-size:0.85em;text-decoration:none;">Remove</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align:center;padding:32px;color:#999;">No applications yet.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</main>
+{% endblock %}

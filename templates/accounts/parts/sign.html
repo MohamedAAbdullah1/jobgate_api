@@ -1,0 +1,140 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block title %}JobGate | Sign Up{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="alert alert-error">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'sign-up' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required value="{{ form.username.value|default:'' }}">
+            </div>
+
+            <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email Address" required value="{{ form.email.value|default:'' }}">
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" id="password" required>
+                <i class="fa-regular fa-eye-slash toggle-pass" id="togglePassword" style="left: auto; right: 14px; cursor: pointer; pointer-events: all;"></i>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" id="confirm_password" required>
+            </div>
+
+            <div class="role-selection">
+                <p>Register As:</p>
+                <label><input type="radio" name="role" value="jobseeker" checked onchange="toggleCompanyField()"> Job Seeker</label>
+                <label><input type="radio" name="role" value="employer" onchange="toggleCompanyField()"> Company Admin</label>
+            </div>
+
+            <div class="input-group" id="companyField" style="display:none;">
+                <i class="fa-solid fa-building"></i>
+                <input type="text" name="company_name" placeholder="Company Name" id="company_name_input">
+            </div>
+            <div id="cvField" class="cv-upload-wrapper">
+                <label class="cv-upload-label">
+                    <i class="fa-solid fa-file-arrow-up"></i> Upload Your CV
+                </label>
+                <div class="cv-upload-box" id="cvDropArea">
+                    <input type="file" name="cv" id="cvInput" accept=".pdf,.doc,.docx" style="display:none;">
+                    <span id="cvFileName">
+                        <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.6rem; margin-bottom:6px; display:block;"></i>
+                        Click to upload your CV<br>
+                        <small style="color:#aaa;">PDF, DOC, DOCX — Max 5MB</small>
+                    </span>
+                </div>
+            </div>
+
+            <button type="submit" class="signup-btn">SIGN UP</button>
+        </form>
+
+        <p class="auth-footer-text">
+            Already have an account? <a href="{% url 'login' %}"><strong>Login</strong></a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleCompanyField() {
+    const employerRadio = document.querySelector('input[name="role"][value="employer"]');
+    const companyField = document.getElementById('companyField');
+    const cvField = document.getElementById('cvField');
+    const companyInput = document.getElementById('company_name_input');
+    const cvInput = document.getElementById('cvInput');
+
+    if (employerRadio && employerRadio.checked) {
+        companyField.style.display = 'flex';
+        cvField.style.display = 'none';
+        if (companyInput) companyInput.required = true;
+        if (cvInput) cvInput.required = false;
+    } else {
+        companyField.style.display = 'none';
+        cvField.style.display = 'block';
+        if (companyInput) companyInput.required = false;
+        if (cvInput) cvInput.required = true;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    toggleCompanyField();
+
+    // CV file picker click
+    const cvDropArea = document.getElementById('cvDropArea');
+    const cvInput = document.getElementById('cvInput');
+    if (cvDropArea) {
+        cvDropArea.addEventListener('click', function (e) {
+            cvInput.click();
+        });
+    }
+
+    // Show selected file name
+    if (cvInput) {
+        cvInput.addEventListener('change', function () {
+            const file = this.files[0];
+            const label = document.getElementById('cvFileName');
+            if (file) {
+                label.innerHTML = '<i class="fa-solid fa-file-check" style="font-size:1.4rem; margin-bottom:6px; display:block; color:#4CAF50;"></i>'
+                    + '<strong>' + file.name + '</strong><br><small style="color:#aaa;">' 
+                    + (file.size / 1024).toFixed(1) + ' KB</small>';
+            } else {
+                label.innerHTML = '<i class="fa-solid fa-cloud-arrow-up" style="font-size:1.6rem; margin-bottom:6px; display:block;"></i>'
+                    + 'Click to upload your CV<br><small style="color:#aaa;">PDF, DOC, DOCX — Max 5MB</small>';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

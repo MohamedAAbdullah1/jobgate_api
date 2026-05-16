@@ -1,0 +1,62 @@
+{% extends '../base.html' %}
+
+{% load static %}
+
+{% block title %}JobGate | Available Jobs{% endblock %}
+
+{% block content %}
+<main>
+    <div class="main-content">
+        <h1 class="page-title">Available Job Openings</h1>
+
+        {% if title_filter or exp_filter %}
+        <div class="search-summary" style="display: block;">
+            Filtered by:
+            {% if title_filter %}Title contains "<strong>{{ title_filter }}</strong>"{% endif %}
+            {% if title_filter and exp_filter %}&nbsp; | &nbsp;{% endif %}
+            {% if exp_filter %}Max Experience Required: <strong>{{ exp_filter }} years</strong>{% endif %}
+            &nbsp; <a href="{% url 'available_jobs' %}">Clear filters</a>
+        </div>
+        {% endif %}
+
+        <p class="results-count">
+            Showing {{ jobs|length }} of {{ total_jobs }} jobs
+        </p>
+
+        {% if jobs %}
+        <table class="data-table" id="jobsTable">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Min. Experience</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="jobsBody">
+                {% for job in jobs %}
+                <tr style="cursor: pointer;" onclick="window.location.href='{% url 'job_details' job.pk %}'">
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.company }}</td>
+                    <td>{{ job.experience }} year{{ job.experience|pluralize }}</td>
+                    <td><span class="badge badge-{{ job.job_type|lower }}">{{ job.job_type }}</span></td>
+                    <td>
+                        {% if job.status == 'open' %}
+                            <span class="badge-open">Open</span>
+                        {% else %}
+                            <span class="badge-closed">Closed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="no-results">
+            No jobs found matching your search. <a href="{% url 'search' %}">Try again</a>.
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

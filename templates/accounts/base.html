@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobGate{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body {% block body_class %}class="auth-page"{% endblock %}>
+
+<header>
+    <nav class="nav-inner">
+        <a class="nav-brand" href="{% url 'available_jobs' %}">
+            <img class="nav-logo" src="{% static 'images/logo.png' %}" alt="JobGate Logo">
+            <span class="sitetitle">JobGate</span>
+        </a>
+        <div class="nav-links">
+            <a class="bar" href="{% url 'available_jobs' %}">Home</a>
+            <a class="bar" href="{% url 'about' %}">About Us</a>
+
+            {% if request.session.user_id %}
+                <span class="bar" style="color: var(--primary); font-weight: 700;">
+                    <i class="fa-regular fa-user" style="margin-right:6px;"></i>{{ request.session.user_id }}
+                </span>
+                <a class="bar auth-link" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="bar" href="{% url 'login' %}">Login</a>
+                <a class="bar" href="{% url 'sign-up' %}">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+{% block content %}
+{% endblock %}
+
+<footer>
+    <p>&copy; 2026 JobGate Team &mdash; Faculty of Computers &amp; AI</p>
+    <p style="margin-top:8px;">
+        <a href="{% url 'available_jobs' %}">Home</a> |
+        <a href="{% url 'about' %}">About</a>
+    </p>
+</footer>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

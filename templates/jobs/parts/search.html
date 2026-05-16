@@ -1,0 +1,49 @@
+{% extends '../base.html' %}
+
+{% load static %}
+
+{% block title %}JobGate | Search Jobs{% endblock %}
+
+{% block content %}
+<main>
+    <div class="page-wrapper">
+        <h1 class="page-title">Search Jobs</h1>
+
+        <form action="{% url 'available_jobs' %}" method="get" id="searchForm">
+            <div class="form-group">
+                <label for="title">Job Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Software Engineer, Designer...">
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Minimum Years of Experience</label>
+                <input type="number" id="experience" name="experience" min="0" max="50" placeholder="e.g. 2">
+            </div>
+
+            <button type="submit" class="btn-primary">Search Jobs</button>
+        </form>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('searchForm').addEventListener('submit', function (e) {
+        const title = document.getElementById('title').value.trim();
+        const experience = document.getElementById('experience').value.trim();
+
+        if (title === '' && experience === '') {
+            e.preventDefault();
+            alert('Please enter at least a Job Title or Years of Experience to search.');
+            return;
+        }
+
+        if (experience !== '' && Number(experience) < 0) {
+            e.preventDefault();
+            alert('Years of Experience cannot be negative.');
+        }
+    });
+});
+</script>
+{% endblock %}

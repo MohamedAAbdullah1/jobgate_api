@@ -1,0 +1,93 @@
+{% extends '../base.html' %}
+{% load static %}
+
+{% block title %}JobGate | {% if edit_mode %}Edit Job{% else %}Add Job{% endif %}{% endblock %}
+
+{% block content %}
+<main>
+    <h1 id="pageTitle" style="text-align:center; color:var(--primary); margin:32px 0 0;">
+        {% if edit_mode %}Edit Job{% else %}Add Job{% endif %}
+    </h1>
+
+    <div class="form-container">
+        <form method="post" id="jobForm">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="job_id">Job ID</label>
+                <input type="text" id="job_id" name="job_id" placeholder="e.g. JOB-004"
+                       value="{{ form.job_id.value|default:'' }}"
+                       {% if edit_mode %}readonly style="background-color: #f0f0f0;"{% endif %} required>
+                {% if form.job_id.errors %}<span class="error-msg">{{ form.job_id.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Frontend Engineer"
+                       value="{{ form.title.value|default:'' }}" required>
+                {% if form.title.errors %}<span class="error-msg">{{ form.title.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="salary">Salary (USD/year)</label>
+                <input type="number" id="salary" name="salary" placeholder="e.g. 95000"
+                       value="{{ form.salary.value|default:'' }}" required min="0">
+                {% if form.salary.errors %}<span class="error-msg">{{ form.salary.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="company">Company Name</label>
+                <input type="text" id="company" name="company" placeholder="e.g. Google"
+                       value="{{ form.company.value|default:custom_user.company_name|default:'' }}" required>
+                {% if form.company.errors %}<span class="error-msg">{{ form.company.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="job_type">Job Type</label>
+                <select id="job_type" name="job_type" required>
+                    <option value="Full-Time" {% if form.job_type.value == 'Full-Time' %}selected{% endif %}>Full-Time</option>
+                    <option value="Part-Time" {% if form.job_type.value == 'Part-Time' %}selected{% endif %}>Part-Time</option>
+                    <option value="Contract" {% if form.job_type.value == 'Contract' %}selected{% endif %}>Contract</option>
+                    <option value="Remote" {% if form.job_type.value == 'Remote' %}selected{% endif %}>Remote</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Cairo, Egypt or Remote"
+                       value="{{ form.location.value|default:'Remote' }}" required>
+                {% if form.location.errors %}<span class="error-msg">{{ form.location.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="open" {% if form.status.value == 'open' %}selected{% endif %}>Open</option>
+                    <option value="closed" {% if form.status.value == 'closed' %}selected{% endif %}>Closed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Describe the job responsibilities..." rows="5" required>{{ form.description.value|default:'' }}</textarea>
+                {% if form.description.errors %}<span class="error-msg">{{ form.description.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Years of Experience Required</label>
+                <input type="number" id="experience" name="experience" placeholder="e.g. 3" min="0"
+                       value="{{ form.experience.value|default:'' }}" required>
+                {% if form.experience.errors %}<span class="error-msg">{{ form.experience.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-actions">
+                <input type="submit" id="submitBtn" class="btn-primary"
+                       value="{% if edit_mode %}Save Changes{% else %}Add Job{% endif %}">
+                <input type="reset" class="btn-secondary" value="Clear">
+            </div>
+        </form>
+
+        <a class="link-myjobs" href="{% url 'my_jobs' %}">← Back to My Jobs</a>
+    </div>
+</main>
+{% endblock %}
