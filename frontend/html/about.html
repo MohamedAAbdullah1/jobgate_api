@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobGate | About Us</title>
+    <link rel="icon" type="image/png" href="../../assets/images/Logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+    <nav class="nav-inner">
+        <a class="nav-brand" href="index.html">
+            <img class="nav-logo" src="../../assets/images/Logo.png" alt="JobGate Logo">
+            <span class="sitetitle">JobGate</span>
+        </a>
+        <div class="nav-links">
+            <a class="bar" href="index.html">Home</a>
+            <a class="bar" href="search.html">Search Jobs</a>
+            <a class="bar" href="available_jobs.html">Available Jobs</a>
+            <a class="bar" href="applied_jobs.html">Applied Jobs</a>
+            <a class="bar" href="my_jobs.html">My Jobs</a>
+            <a class="bar active" href="about.html">About Us</a>
+            <a class="bar auth-link" href="login.html">Login</a>
+            <a class="bar auth-link" href="signup.html">Register</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="page-wrapper">
+        <h1 class="page-title">About Our Project</h1>
+        <p style="margin-bottom:32px; color:var(--text-muted);">
+            This website was developed as part of the IS231 Web Technology course requirements.
+        </p>
+
+        <h2 style="margin-bottom:16px;">Our Development Team</h2>
+        <table class="data-table team-table" style="margin-bottom:48px;">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Student ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Mohamed Abdullah Abdul-Hafez</td><td>20240515</td></tr>
+                <tr><td>Mahmoud Ibrahim Shaaban</td><td>20240543</td></tr>
+                <tr><td>Ibrahem Ahmed Ezzat</td><td>20240004</td></tr>
+                <tr><td>Ahmed Mohamed Saeed</td><td>20240047</td></tr>
+                <tr><td>Ahmed Hossam Monir</td><td>20240022</td></tr>
+                <tr><td>Mustafa Hammad Mohamed</td><td>20242337</td></tr>
+            </tbody>
+        </table>
+
+        <h2 id="contact" style="margin-bottom:16px;">Contact Us</h2>
+        <fieldset class="form-fieldset">
+            <legend>Send us a message</legend>
+            <form id="contactForm" action="index.html" method="GET" style="margin-top:20px;">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="contact_name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="emailAddress">Email Address</label>
+                    <input type="email" id="emailAddress" name="contact_email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="inquiryType">Message Subject</label>
+                    <select id="inquiryType" name="subject" class="form-select">
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Bug Report">Bug Report</option>
+                        <option value="Feedback">Feedback</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="messageContent">Message</label>
+                    <textarea id="messageContent" name="message" rows="5" class="form-textarea" placeholder="How can we help you?"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Message</button>
+            </form>
+        </fieldset>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 JobGate Team &mdash; Faculty of Computers &amp; AI</p>
+    <p style="margin-top:8px;">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="about.html#contact">Contact Us</a>
+    </p>
+</footer>
+
+</body>
+</html>

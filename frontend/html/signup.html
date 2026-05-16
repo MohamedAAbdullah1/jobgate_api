@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobGate | Sign Up</title>
+    <link rel="icon" type="image/png" href="../../assets/images/Logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script defer src="../JS/signup-script.js"></script>
+</head>
+<body class="auth-page">
+
+<header>
+    <nav class="nav-inner">
+        <a class="nav-brand" href="index.html">
+            <img class="nav-logo" src="../../assets/images/Logo.png" alt="JobGate Logo">
+            <span class="sitetitle">JobGate</span>
+        </a>
+        <div class="nav-links">
+            <a class="bar" href="index.html">Home</a>
+            <a class="bar" href="about.html">About Us</a>
+        </div>
+    </nav>
+</header>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+
+        <form id="signupForm" action="index.html">
+            <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" placeholder="Username" name="username" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" placeholder="Email Address" name="mail" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="Password" name="pass" id="password" required>
+                <i class="fa-regular fa-eye-slash toggle-pass" id="togglePassword"></i>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="Confirm Password" id="confirm_password" required>
+            </div>
+
+            <div class="role-selection">
+                <p>Register As:</p>
+                <label><input type="radio" name="role" value="seeker" checked> Job Seeker</label>
+                <label><input type="radio" name="role" value="admin"> Company Admin</label>
+            </div>
+
+            <div class="input-group" id="companyField" style="display:none;">
+                <i class="fa-solid fa-building"></i>
+                <input type="text" placeholder="Company Name" name="company_name">
+            </div>
+
+            <button type="submit" class="signup-btn">SIGN UP</button>
+        </form>
+
+        <p class="auth-footer-text">
+            Already have an account? <a href="login.html"><strong>Login</strong></a>
+        </p>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 JobGate Team &mdash; Faculty of Computers &amp; AI</p>
+    <p style="margin-top:8px;">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="about.html#contact">Contact Us</a>
+    </p>
+</footer>
+
+</body>
+</html>

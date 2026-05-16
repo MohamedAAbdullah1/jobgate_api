@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobGate | My Jobs</title>
+    <link rel="icon" type="image/png" href="../../assets/images/Logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <nav class="nav-inner">
+        <a class="nav-brand" href="index.html">
+            <img class="nav-logo" src="../../assets/images/Logo.png" alt="JobGate Logo">
+            <span class="sitetitle">JobGate</span>
+        </a>
+        <div class="nav-links">
+            <a class="bar" href="index.html">Home</a>
+            <a class="bar" href="search.html">Search Jobs</a>
+            <a class="bar" href="available_jobs.html">Available Jobs</a>
+            <a class="bar" href="applied_jobs.html">Applied Jobs</a>
+            <a class="bar active" href="my_jobs.html">My Jobs</a>
+            <a class="bar" href="about.html">About Us</a>
+            <a class="bar auth-link" href="login.html">Login</a>
+            <a class="bar auth-link" href="signup.html">Register</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <h1 style="text-align:center; color:var(--primary); margin:32px 0 0;">My Jobs</h1>
+
+    <div class="table-container">
+        <table class="jobs-table">
+            <thead>
+                <tr>
+                    <th>Job ID</th>
+                    <th>Title</th>
+                    <th>Salary</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Description</th>
+                    <th>Experience</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="jobsTableBody"></tbody>
+        </table>
+
+        <a class="add-job-link" href="add_job.html">+ Add New Job</a>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 JobGate Team &mdash; Faculty of Computers &amp; AI</p>
+    <p style="margin-top:8px;">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="about.html#contact">Contact Us</a>
+    </p>
+</footer>
+
+<script src="../JS/my_jobs.js"></script>
+
+</body>
+</html>

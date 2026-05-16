@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobGate | Search Jobs</title>
+    <link rel="icon" type="image/png" href="../../assets/images/Logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+    <nav class="nav-inner">
+        <a class="nav-brand" href="index.html">
+            <img class="nav-logo" src="../../assets/images/Logo.png" alt="JobGate Logo">
+            <span class="sitetitle">JobGate</span>
+        </a>
+        <div class="nav-links">
+            <a class="bar" href="index.html">Home</a>
+            <a class="bar active" href="search.html">Search Jobs</a>
+            <a class="bar" href="available_jobs.html">Available Jobs</a>
+            <a class="bar" href="applied_jobs.html">Applied Jobs</a>
+            <a class="bar" href="my_jobs.html">My Jobs</a>
+            <a class="bar" href="about.html">About Us</a>
+            <a class="bar auth-link" href="login.html">Login</a>
+            <a class="bar auth-link" href="signup.html">Register</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="page-wrapper">
+        <h1 class="page-title">Search Jobs</h1>
+
+        <form action="available_jobs.html" method="get" id="searchForm">
+            <div class="form-group">
+                <label for="title">Job Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Software Engineer, Designer...">
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Minimum Years of Experience</label>
+                <input type="number" id="experience" name="experience" min="0" max="50" placeholder="e.g. 2">
+            </div>
+
+            <button type="submit" class="btn-primary">Search Jobs</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 JobGate Team &mdash; Faculty of Computers &amp; AI</p>
+    <p style="margin-top:8px;">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="about.html#contact">Contact Us</a>
+    </p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('searchForm').addEventListener('submit', function (e) {
+        const title      = document.getElementById('title').value.trim();
+        const experience = document.getElementById('experience').value.trim();
+
+        if (title === '' && experience === '') {
+            e.preventDefault();
+            alert('Please enter at least a Job Title or Years of Experience to search.');
+            return;
+        }
+
+        if (experience !== '' && Number(experience) < 0) {
+            e.preventDefault();
+            alert('Years of Experience cannot be negative.');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

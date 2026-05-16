@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobGate | Available Jobs</title>
+    <link rel="icon" type="image/png" href="../../assets/images/Logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+    <nav class="nav-inner">
+        <a class="nav-brand" href="index.html">
+            <img class="nav-logo" src="../../assets/images/Logo.png" alt="JobGate Logo">
+            <span class="sitetitle">JobGate</span>
+        </a>
+        <div class="nav-links">
+            <a class="bar" href="index.html">Home</a>
+            <a class="bar" href="search.html">Search Jobs</a>
+            <a class="bar active" href="available_jobs.html">Available Jobs</a>
+            <a class="bar" href="applied_jobs.html">Applied Jobs</a>
+            <a class="bar" href="my_jobs.html">My Jobs</a>
+            <a class="bar" href="about.html">About Us</a>
+            <a class="bar auth-link" href="login.html">Login</a>
+            <a class="bar auth-link" href="signup.html">Register</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="main-content">
+        <h1 class="page-title">Available Job Openings</h1>
+
+        <div id="searchSummary" class="search-summary" style="display:none;"></div>
+        <p id="resultsCount" class="results-count"></p>
+
+        <table class="data-table" id="jobsTable">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Min. Experience</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody id="jobsBody"></tbody>
+        </table>
+
+        <div id="noResults" class="no-results" style="display:none;">
+            No jobs found matching your search. <a href="search.html">Try again</a>.
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 JobGate Team &mdash; Faculty of Computers &amp; AI</p>
+    <p style="margin-top:8px;">
+        <a href="index.html">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="about.html#contact">Contact Us</a>
+    </p>
+</footer>
+
+<script>
+const allJobs = [
+    { title: 'Frontend Developer',        company: 'TechCorp',    minExperience: 2, type: 'Full-Time' },
+    { title: 'Backend Developer',         company: 'DataSoft',    minExperience: 3, type: 'Full-Time' },
+    { title: 'UI/UX Designer',            company: 'CreativeHub', minExperience: 1, type: 'Full-Time' },
+    { title: 'Data Analyst',              company: 'InsightAI',   minExperience: 2, type: 'Contract'  },
+    { title: 'DevOps Engineer',           company: 'CloudBase',   minExperience: 4, type: 'Full-Time' },
+    { title: 'Mobile Developer',          company: 'AppWorks',    minExperience: 2, type: 'Remote'    },
+    { title: 'Project Manager',           company: 'BuildIt Inc.',minExperience: 5, type: 'Full-Time' },
+    { title: 'QA Engineer',               company: 'BugFree Ltd.',minExperience: 1, type: 'Part-Time' },
+    { title: 'Machine Learning Engineer', company: 'NeuralNet',   minExperience: 3, type: 'Full-Time' },
+    { title: 'Technical Writer',          company: 'DocuWorld',   minExperience: 0, type: 'Part-Time' },
+];
+
+const params      = new URLSearchParams(window.location.search);
+const titleFilter = (params.get('title') || '').trim().toLowerCase();
+const expFilter   = params.get('experience');
+const expValue    = expFilter !== null && expFilter !== '' ? parseInt(expFilter, 10) : null;
+
+const badgeMap = {
+    'Full-Time': 'badge-full-time',
+    'Part-Time': 'badge-part-time',
+    'Contract' : 'badge-contract',
+    'Remote'   : 'badge-remote',
+};
+
+const filteredJobs = allJobs.filter(function (job) {
+    const titleMatch = titleFilter === '' || job.title.toLowerCase().includes(titleFilter);
+    const expMatch   = expValue === null   || expValue >= job.minExperience;
+    return titleMatch && expMatch;
+});
+
+const tbody     = document.getElementById('jobsBody');
+const noResults = document.getElementById('noResults');
+const jobsTable = document.getElementById('jobsTable');
+const countEl   = document.getElementById('resultsCount');
+
+if (filteredJobs.length === 0) {
+    jobsTable.style.display = 'none';
+    noResults.style.display = 'block';
+} else {
+    filteredJobs.forEach(function (job) {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+            '<td>' + job.title + '</td>' +
+            '<td>' + job.company + '</td>' +
+            '<td>' + job.minExperience + (job.minExperience === 1 ? ' year' : ' years') + '</td>' +
+            '<td><span class="badge ' + (badgeMap[job.type] || 'badge-full-time') + '">' + job.type + '</span></td>';
+        tbody.appendChild(tr);
+    });
+    countEl.textContent = 'Showing ' + filteredJobs.length + ' of ' + allJobs.length + ' jobs';
+}
+
+const summaryEl = document.getElementById('searchSummary');
+const hasFilter = titleFilter !== '' || expValue !== null;
+if (hasFilter) {
+    const parts = [];
+    if (titleFilter !== '') parts.push('Title contains "<strong>' + params.get('title') + '</strong>"');
+    if (expValue !== null)  parts.push('Experience &ge; <strong>' + expValue + ' years</strong>');
+    summaryEl.innerHTML = 'Filtered by: ' + parts.join(' &nbsp;|&nbsp; ') +
+        ' &nbsp; <a href="available_jobs.html">Clear filters</a>';
+    summaryEl.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
